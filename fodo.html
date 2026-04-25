@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOODOO FULL MENU</title>
+    <style>
+        :root { --gold: #ff9900; --dark: #000; }
+        body { background: #000; color: #fff; font-family: sans-serif; margin: 0; padding: 0; }
+        .hero { background: url('https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=600') center/cover; height: 150px; display: flex; align-items: center; justify-content: center; border-bottom: 3px solid var(--gold); }
+        .hero h1 { color: var(--gold); font-size: 32px; text-shadow: 2px 2px 10px #000; margin:0; }
+        .container { padding: 10px; max-width: 600px; margin: auto; }
+        .cat-box { background: #111; border-radius: 12px; margin-bottom: 25px; border: 1px solid #222; overflow: hidden; }
+        .cat-title { padding: 12px; color: var(--gold); background: #1a1a1a; text-align: center; font-size: 20px; border-bottom: 2px solid var(--gold); margin:0; }
+        .item { display: flex; justify-content: space-between; align-items: center; padding: 12px 10px; border-bottom: 1px solid #222; }
+        .price-group { display: flex; gap: 5px; align-items: center; }
+        .price { background: #1a1a1a; padding: 5px 8px; border-radius: 6px; color: #00ff00; font-weight: bold; font-size: 13px; border: 1px solid #333; text-align: center; min-width: 45px; }
+        .p-lbl { font-size: 8px; color: #777; display: block; margin-bottom: 2px; }
+        .btn-ws { background: #25d366; color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 6px; font-size: 11px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="hero"><h1>VOODOO MENU</h1></div>
+<div class="container" id="menu-content"></div>
+
+<script>
+    const WHATSAPP_NUMBER = '201023212404'; // حط رقم المحل هنا
+
+    const menuData = [
+        { cat: "شاورما فودو", items: [
+            {n:"شاورما فراخ", p1:70, p2:75}, {n:"شاورما فراخ بطاطس", p1:75, p2:80},
+            {n:"شاورما فراخ موتزاريلا", p1:80, p2:85}, {n:"شاورما كيزر", p1:50}, {n:"شاورما شامي", p1:50},
+            {n:"شاورما عربي سنجل", p1:90}, {n:"شاورما عربي دبل", p1:170},
+            {n:"فتة شاورما وسط", p1:100}, {n:"فتة شاورما كبير", p1:130},
+            {n:"كيلو شاورما فراخ", p1:600}, {n:"نص كيلو شاورما", p1:300}, {n:"ربع كيلو شاورما", p1:150}
+        ]},
+        { cat: "سندوتشات سوري (شرق)", items: [
+            {n:"بطاطس", p1:25, p2:30}, {n:"بطاطس رومي", p1:35, p2:30}, {n:"بطاطس موتزاريلا", p1:35, p2:40},
+            {n:"بطاطس شيدر", p1:35, p2:40}, {n:"فلافل", p1:25, p2:30}, {n:"كبيبة سوري", p1:35, p2:40},
+            {n:"كفتة مع بطاطس", p1:50, p2:60}
+        ]},
+        { cat: "سندوتشات سوري (غربي)", items: [
+            {n:"هوت دوج", p1:40, p2:50}, {n:"بانيه اطياب", p1:40, p2:60}, {n:"كرسبي", p1:70, p2:75},
+            {n:"زنجر", p1:75, p2:85}, {n:"شيش طاووق", p1:75, p2:85}, {n:"برجر فراخ", p1:60},
+            {n:"برجر لحم", p1:70}, {n:"حواوشي", p1:25, p2:40}
+        ]},
+        { cat: "كريبات", items: [
+            {n:"كريب بطاطس", p1:40}, {n:"كريب كرسبي", p1:80}, {n:"كريب زنجر", p1:90},
+            {n:"كريب شاورما فراخ", p1:100}, {n:"كريب برجر", p1:80}, {n:"كريب بانيه", p1:60}
+        ]},
+        { cat: "وجبات غربي", items: [
+            {n:"وجبة 2 قطع كرسبي", p1:90}, {n:"فتة كرسبي", p1:90}, {n:"وجبة 3 قطع كرسبي", p1:120},
+            {n:"وجبة 3 قطع سبايسي", p1:120}, {n:"وجبة فاهيتا", p1:120}, {n:"وجبة ميكس", p1:140}
+        ]},
+        { cat: "البروستد", items: [
+            {n:"دبوس 3 قطع", p1:90}, {n:"ربع ورك 2 قطعة", p1:100}, {n:"صدر بروستد 3 قطع", p1:120},
+            {n:"نصف فرخة 5 قطع", p1:180}, {n:"فرخة كاملة 10 قطع", p1:360}
+        ]},
+        { cat: "مقبلات وبالكيلو", items: [
+            {n:"ثومية", p1:10}, {n:"مخلل", p1:10}, {n:"طبق بطاطس", p1:25},
+            {n:"كيلو ثومية", p1:80}, {n:"كيلو مخلل", p1:50}, {n:"ربطة عيش سوري", p1:75}
+        ]}
+    ];
+
+    function render() {
+        let html = '';
+        menuData.forEach(s => {
+            html += `<div class="cat-box"><h2 class="cat-title">🔥 ${s.cat}</h2>`;
+            s.items.forEach(i => {
+                let msg = encodeURIComponent("طلب من المنيو: " + i.n);
+                let link = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${msg}`;
+                let p2h = i.p2 ? `<div class="price"><span class="p-lbl">فرنساوي</span><span>${i.p2}ج</span></div>` : '';
+                html += `
+                <div class="item">
+                    <span>${i.n}</span>
+                    <div class="price-group">
+                        <a href="${link}" class="btn-ws">طلب</a>
+                        <div class="price"><span class="p-lbl">${i.p2?'سوري':'سعر'}</span><span>${i.p1}ج</span></div>
+                        ${p2h}
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+        });
+        document.getElementById('menu-content').innerHTML = html;
+    }
+    render();
+</script>
+</body>
+</html>
